@@ -70,7 +70,7 @@ const ProjectDetails = () => {
 
   return (
     <div className="card" style={{ maxWidth: '800px', margin: '0 auto' }}>
-      {project.thumbnailUrl && <img src={`http://localhost:5000${project.thumbnailUrl}`} alt={project.title} style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1.5rem' }} />}
+      {project.thumbnailUrl && <img src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${project.thumbnailUrl}`} alt={project.title} style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1.5rem' }} />}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <h2>{project.title}</h2>
         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
@@ -104,7 +104,7 @@ const ProjectDetails = () => {
       {project.docUrl && (
         <div className="mb-4">
           <h4>Attachments</h4>
-          <a href={`http://localhost:5000${project.docUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline mt-2">View Attached Document</a>
+          <a href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${project.docUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline mt-2">View Attached Document</a>
         </div>
       )}
 
@@ -151,7 +151,7 @@ const ProjectDetails = () => {
                       {app.applicant.skills && app.applicant.skills.map(s => <span key={s} style={{ fontSize: '0.8rem', background: 'rgba(255,255,255,0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>{s}</span>)}
                     </div>
                     <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem' }}>
-                      {app.resumeUrl && <a href={`http://localhost:5000${app.resumeUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ fontSize: '0.85rem' }}>View Resume</a>}
+                      {app.resumeUrl && <a href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${app.resumeUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ fontSize: '0.85rem' }}>View Resume</a>}
                       {app.status === 'Pending' && (
                         <>
                           <button className="btn btn-success" style={{ fontSize: '0.85rem' }} onClick={() => handleStatusUpdate(app._id, 'Accepted')}>Accept</button>

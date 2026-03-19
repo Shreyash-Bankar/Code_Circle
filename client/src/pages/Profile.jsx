@@ -69,7 +69,7 @@ const Profile = () => {
           <input type="file" accept=".pdf" className="form-control" onChange={e => setResume(e.target.files[0])} />
           {user.resumeUrl && (
             <div className="mt-2 text-center">
-              <a href={`http://localhost:5000${user.resumeUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}>View Current Resume</a>
+              <a href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${user.resumeUrl}`} target="_blank" rel="noreferrer" className="btn btn-outline" style={{ fontSize: '0.8rem', padding: '0.3rem 0.6rem' }}>View Current Resume</a>
             </div>
           )}
         </div>

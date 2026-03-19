@@ -8,8 +8,8 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Default API URL if running client locally on diff port
-  axios.defaults.baseURL = 'http://localhost:5000';
+  // Dynamically uses production backend URL or local port
+  axios.defaults.baseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
   useEffect(() => {
     const userInfo = localStorage.getItem('userInfo');

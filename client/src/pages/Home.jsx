@@ -48,7 +48,7 @@ const Home = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.5rem' }}>
         {projects.map(project => (
            <div key={project._id} className="card py-3">
-             {project.thumbnailUrl && <img src={`http://localhost:5000${project.thumbnailUrl}`} alt={project.title} style={{ width: '100%', height: '160px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }} />}
+             {project.thumbnailUrl && <img src={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${project.thumbnailUrl}`} alt={project.title} style={{ width: '100%', height: '160px', objectFit: 'cover', borderRadius: '8px', marginBottom: '1rem' }} />}
              <h3 style={{ marginBottom: '0.5rem' }}>{project.title}</h3>
              <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{project.description}</p>
              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
